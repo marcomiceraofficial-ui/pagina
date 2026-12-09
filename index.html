@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apertura in corso...</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0f0f0f;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      padding: 20px;
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 14px 28px;
+      background-color: #ffffff;
+      color: #000000;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 30px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <p>Apertura nel browser esterno...</p>
+  <a id="fallback" class="btn" href="https://beacons.ai/marcoexclusive">Continua</a>
+
+  <script>
+    (function() {
+      var targetDomainAndPath = "beacons.ai/marcoexclusive";
+      var fullUrl = "https://" + targetDomainAndPath;
+
+      var ua = navigator.userAgent || navigator.vendor || window.opera;
+      var isInstagram = ua.indexOf("Instagram") > -1;
+      var isTikTok = ua.indexOf("BytedanceWebview") > -1 || ua.indexOf("musical_ly") > -1;
+      var isInApp = isInstagram || isTikTok;
+
+      var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      var isAndroid = /Android/.test(ua);
+
+      if (isInApp) {
+        if (isIOS) {
+          window.location.href = "x-safari-" + fullUrl;
+        } else if (isAndroid) {
+          window.location.href = "intent://" + targetDomainAndPath + "#Intent;scheme=https;package=com.android.chrome;end";
+        } else {
+          window.location.replace(fullUrl);
+        }
+      } else {
+        window.location.replace(fullUrl);
+      }
+
+      setTimeout(function() {
+        window.location.replace(fullUrl);
+      }, 1500);
+    })();
+  </script>
+</body>
+</html>
