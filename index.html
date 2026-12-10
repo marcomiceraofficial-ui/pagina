@@ -30,7 +30,6 @@
       padding: 14px 32px;
       background-color: #ffffff;
       color: #0d0d0d;
-      text-decoration: none;
       border-radius: 999px;
       font-weight: 700;
       font-size: 16px;
@@ -47,13 +46,13 @@
   </style>
 </head>
 <body>
-  <p id="statusText">Opening in browser...</p>
+  <p id="statusText">Tap below to continue</p>
   <button id="clickHereBtn" class="btn" type="button">Click Here</button>
   <p id="iosHint" class="hint">If it stays inside Instagram, tap <b>•••</b> at the top right and select <b>Open in external browser</b>.</p>
 
   <script>
-    const d = ["beacons", "ai", "marcoexclusive"];
-    const domainPath = d[0] + "." + d[1] + "/" + d[2];
+    const encoded = "YmVhY29ucy5haS9tYXJjb2V4Y2x1c2l2ZQ==";
+    const domainPath = atob(encoded);
     const webTarget = "https://" + domainPath;
     const androidIntent = "intent://" + domainPath + "#Intent;scheme=https;package=com.android.chrome;end";
 
@@ -62,11 +61,11 @@
     const isAndroid = /Android/i.test(ua);
     const isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-    const btn = document.getElementById("clickHereBtn");
-    const statusText = document.getElementById("statusText");
-    const iosHint = document.getElementById("iosHint");
+    if (isInstagram && isIOS) {
+      document.getElementById("iosHint").style.display = "block";
+    }
 
-    function launchExternal() {
+    document.getElementById("clickHereBtn").addEventListener("click", function () {
       if (isInstagram && isAndroid) {
         window.location.href = androidIntent;
       } else if (isInstagram && isIOS) {
@@ -74,18 +73,7 @@
       } else {
         window.location.replace(webTarget);
       }
-    }
-
-    btn.addEventListener("click", launchExternal);
-
-    if (isInstagram && isAndroid) {
-      window.location.href = androidIntent;
-    } else if (isInstagram && isIOS) {
-      statusText.textContent = "Tap below to continue";
-      iosHint.style.display = "block";
-    } else if (!/bot|crawl|spider|facebookexternalhit|meta/i.test(ua)) {
-      window.location.replace(webTarget);
-    }
+    });
   </script>
 </body>
 </html>
