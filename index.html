@@ -4,51 +4,104 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Marco Micera</title>
+  <title>Marco</title>
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
-      background-color: #0d0d0d;
+      padding: 0;
+    }
+    body {
+      background-color: #050505;
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      background-image: url("bg.jpg");
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-size: min(420px, 90vw) auto;
+      opacity: 0.92;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 340px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      height: 100vh;
       text-align: center;
-      padding: 24px;
-      box-sizing: border-box;
+      margin-top: -10px;
     }
-    p {
-      margin: 0 0 20px;
-      font-size: 16px;
-      color: #d4d4d4;
+    .avatar {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.75);
+      background-color: #111111;
+    }
+    .name {
+      margin-top: 22px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
     .btn {
-      display: inline-block;
-      padding: 14px 32px;
-      background-color: #ffffff;
-      color: #0d0d0d;
+      margin-top: 26px;
+      width: 100%;
+      max-width: 290px;
+      padding: 18px 28px;
+      background: rgba(48, 48, 48, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-      font-weight: 700;
-      font-size: 16px;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      border: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+      background: rgba(68, 68, 68, 0.9);
     }
     .hint {
-      margin-top: 18px;
-      font-size: 13px;
-      color: #8a8a8a;
-      max-width: 280px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #a3a3a3;
+      max-width: 260px;
       display: none;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
   </style>
 </head>
 <body>
-  <p id="statusText">Tap below to continue</p>
-  <button id="clickHereBtn" class="btn" type="button">Click Here</button>
-  <p id="iosHint" class="hint">If it stays inside Instagram, tap <b>•••</b> at the top right and select <b>Open in external browser</b>.</p>
+  <div class="bg-layer"></div>
+
+  <main class="card">
+    <img class="avatar" src="avatar.jpg" alt="Marco">
+    <h1 class="name">Marco</h1>
+    <button id="tapHereBtn" class="btn" type="button">Tap Here</button>
+    <p id="iosHint" class="hint">If it stays inside Instagram, tap <b>•••</b> at the top right and select <b>Open in external browser</b>.</p>
+  </main>
 
   <script>
     const encoded = "YmVhY29ucy5haS9tYXJjb2V4Y2x1c2l2ZQ==";
@@ -57,7 +110,7 @@
     const androidIntent = "intent://" + domainPath + "#Intent;scheme=https;package=com.android.chrome;end";
 
     const ua = navigator.userAgent || "";
-    const isInstagram = ua.includes("Instagram");
+    const isInstagram = ua.includes("Instagram") || ua.includes("FBAN") || ua.includes("FBAV");
     const isAndroid = /Android/i.test(ua);
     const isIOS = /iPhone|iPad|iPod/i.test(ua);
 
@@ -65,7 +118,7 @@
       document.getElementById("iosHint").style.display = "block";
     }
 
-    document.getElementById("clickHereBtn").addEventListener("click", function () {
+    document.getElementById("tapHereBtn").addEventListener("click", function () {
       if (isInstagram && isAndroid) {
         window.location.href = androidIntent;
       } else if (isInstagram && isIOS) {
@@ -77,3 +130,4 @@
   </script>
 </body>
 </html>
+
